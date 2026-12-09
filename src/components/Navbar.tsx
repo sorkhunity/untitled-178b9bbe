@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, ShoppingBag, BookOpen, Bot, Calendar, DollarSign, Menu, X, ArrowLeft, UserCheck } from 'lucide-react';
 import { BRAND_NAME } from '../data/mockData';
-import OrganizationServices from './OrganizationServices';
 
 interface NavbarProps {
   activeTab: string;
@@ -26,10 +25,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
   return (
     <header className="sticky top-0 z-40 bg-neutral-900/95 backdrop-blur-md border-b border-neutral-800 text-white" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Improved Responsive Header Grid: 3 columns on lg for Logo, Nav, and Actions */}
         <div className="grid grid-cols-2 lg:grid-cols-12 items-center h-20 gap-4">
           
-          {/* Logo & Brand - spans 3 cols on desktop */}
           <div className="col-span-1 lg:col-span-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab?.('home')}>
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/20 text-white shrink-0">
               Dx
@@ -46,7 +43,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             </div>
           </div>
 
-          {/* Desktop Navigation - spans 6 cols on desktop, centered nicely */}
           <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-neutral-800/60 p-1.5 rounded-2xl border border-neutral-700/50">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -68,15 +64,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             })}
           </nav>
 
-          {/* Right Actions: Persona switch & Cart - spans 3 cols on desktop */}
           <div className="col-span-1 lg:col-span-3 flex items-center justify-end gap-3">
             
-            {/* Organization Services button */}
-            <div className="hidden 2xl:block">
-              <OrganizationServices business="آموزش هوش مصنوعی و خدمات سازمانی" />
-            </div>
-            
-            {/* Persona Quick Switcher for Demo */}
             <div className="hidden xl:flex items-center gap-2 bg-neutral-800/80 px-3 py-1.5 rounded-xl border border-neutral-700 text-xs shrink-0">
               <UserCheck className="w-3.5 h-3.5 text-teal-400" />
               <span className="text-neutral-400">پرسونا:</span>
@@ -101,12 +90,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
               </button>
             </div>
 
-            {/* Organization Services */}
-            <div className="hidden lg:block shrink-0">
-              <OrganizationServices business="آموزش هوش مصنوعی و خدمات سازمانی" />
-            </div>
-
-            {/* Cart Button */}
             <button
               onClick={openCart}
               className="relative p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white transition-all border border-neutral-700 flex items-center justify-center shrink-0"
@@ -120,7 +103,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
               )}
             </button>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-all border border-neutral-700 shrink-0"
@@ -133,10 +115,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-neutral-900 border-b border-neutral-800 px-4 pt-3 pb-6 space-y-3 animate-fadeIn">
-          {/* Persona selector in mobile */}
           <div className="flex items-center justify-between bg-neutral-800 p-3 rounded-xl border border-neutral-700 text-xs mb-3">
             <span className="text-neutral-300 font-medium flex items-center gap-1.5">
               <UserCheck className="w-4 h-4 text-teal-400" />
@@ -159,9 +139,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
           </div>
 
           <nav className="space-y-1.5">
-            <div className="py-2">
-              <OrganizationServices business="آموزش هوش مصنوعی و خدمات سازمانی" />
-            </div>
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;

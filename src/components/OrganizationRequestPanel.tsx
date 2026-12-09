@@ -3,6 +3,20 @@ import { createPortal } from "react-dom";
 import { Bell, ExternalLink, X } from "lucide-react";
 import { ORGANIZATION_CATEGORIES, needsQuestions } from "../data/organizations";
 
+export function OrganizationRequestPanel({ onClose }: { onClose: () => void }) {
+  return (
+    <dialog open className="fixed inset-0 m-auto max-h-[85dvh] w-[min(620px,calc(100%-2rem))] overflow-y-auto rounded-lg border border-border bg-background p-5 text-foreground shadow-2xl z-50" dir="rtl">
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <h2 className="font-bold text-lg">درخواست‌های خدمات سازمانی</h2>
+        <button type="button" onClick={onClose} aria-label="بستن" className="grid size-11 place-items-center hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg">
+          <X className="size-5" />
+        </button>
+      </div>
+      <OrganizationRequestNotifications />
+    </dialog>
+  );
+}
+
 type Request = { id: string; organization_name: string; services: string[]; status: string; requester_seen_status: string; owner_note: string; delivery_url: string | null; created_at: string; revision: number; requester_seen_revision: number; phase: string; due_at: string | null; proposal_state: string; rating: number | null; proposal: { scope: string; price: number; currency: string; dueAt: string; support: string; acceptance: string } | null };
 type Package = { id:string; name:string; scope:string; price:number; currency:string; days:number; support:string };
 type Message = { id:string;author:string;kind:string;body:string;created_at:string;attachment: {name:string;mime:string;data:string}|null };
