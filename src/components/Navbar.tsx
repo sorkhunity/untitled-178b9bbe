@@ -25,9 +25,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
   return (
     <header className="sticky top-0 z-40 bg-neutral-900/95 backdrop-blur-md border-b border-neutral-800 text-white" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-12 items-center h-20 gap-4">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-12 h-20 gap-4">
           
-          <div className="col-span-1 lg:col-span-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab?.('home')}>
+          <div className="lg:col-span-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab?.('home')}>
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/20 text-white shrink-0">
               Dx
             </div>
