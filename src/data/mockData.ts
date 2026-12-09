@@ -1,4 +1,4 @@
-export const BRAND_NAME = "نمایش در هدر، فوتر و لوگو با چیدمان RTL فارسی";
+export const BRAND_NAME = "هوش‌یار";
 
 import { Course, AITool, CartItem } from '../types';
 
