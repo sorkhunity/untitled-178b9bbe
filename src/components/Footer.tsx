@@ -1,8 +1,12 @@
-import React from 'react';
-import { Sparkles, Mail, Phone, MapPin, ArrowUpLeft, Heart, Shield, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, FileText } from 'lucide-react';
 import { BRAND_NAME } from '../data/mockData';
+import OrganizationServices from './OrganizationServices';
+import { OrganizationRequestPanel } from './OrganizationRequestPanel';
 
 export const Footer: React.FC = () => {
+  const [requestsModalOpen, setRequestsModalOpen] = useState(false);
+
   return (
     <footer className="bg-neutral-900 text-neutral-300 pt-16 pb-12 border-t border-neutral-800" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,15 +26,16 @@ export const Footer: React.FC = () => {
             <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
               اکوسیستم جامع هوش مصنوعی شامل استودیوی راهکارهای سفارشی، آکادمی تخصصی پرامپت‌نویسی و مشاوره هوشمندسازی کسب‌وکارها.
             </p>
-            <div className="flex items-center gap-3 pt-2 text-xs text-neutral-400">
-              <span className="flex items-center gap-1.5 bg-neutral-800 px-3 py-1.5 rounded-lg border border-neutral-700">
-                <CheckCircle2 className="w-4 h-4 text-teal-400" />
-                تاییدیه ارزیابی هوش مصنوعی ایران
-              </span>
-              <span className="flex items-center gap-1.5 bg-neutral-800 px-3 py-1.5 rounded-lg border border-neutral-700">
-                <Shield className="w-4 h-4 text-indigo-400" />
-                تضمین کیفیت خدمات
-              </span>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <OrganizationServices business="آموزش هوش مصنوعی و خدمات سازمانی" />
+              <button
+                type="button"
+                onClick={() => setRequestsModalOpen(true)}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium border border-neutral-700 transition-colors shadow-sm"
+              >
+                <FileText className="w-4 h-4 text-indigo-400" />
+                درخواست‌های من
+              </button>
             </div>
           </div>
 
@@ -88,6 +93,10 @@ export const Footer: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {requestsModalOpen && (
+        <OrganizationRequestPanel onClose={() => setRequestsModalOpen(false)} />
+      )}
     </footer>
   );
 };
