@@ -1,3 +1,4 @@
+import OrganizationServices from "./OrganizationServices";
 import React, { useState } from 'react';
 import { Sparkles, ShoppingBag, BookOpen, Bot, Calendar, DollarSign, Menu, X, ArrowLeft, UserCheck } from 'lucide-react';
 import { BRAND_NAME } from '../data/mockData';
@@ -175,6 +176,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
           </nav>
         </div>
       )}
-    </header>
+    <OrganizationServices business={"Untitled"} />
+</header>
   );
 };
