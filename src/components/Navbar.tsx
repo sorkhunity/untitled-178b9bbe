@@ -71,31 +71,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
 
           {/* Right Actions / Cart & Persona (Col 3 on desktop, 4 on mobile) */}
           <div className="col-span-4 md:col-span-3 flex items-center justify-end gap-2 sm:gap-3">
-            {/* Persona Switcher Quick Button */}
-            <div className="hidden lg:flex items-center bg-neutral-900 border border-neutral-800 rounded-xl p-1">
-              <button
-                onClick={() => setPersona?.(persona === 'elnaz' ? null : 'elnaz')}
-                className={`px-2.5 py-1 text-xs rounded-lg transition-all ${
-                  persona === 'elnaz'
-                    ? 'bg-pink-500 text-white font-bold shadow'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-                title="مسیر تخصصی الناز (محتوانویس)"
-              >
-                الناز
-              </button>
-              <button
-                onClick={() => setPersona?.(persona === 'sohrab' ? null : 'sohrab')}
-                className={`px-2.5 py-1 text-xs rounded-lg transition-all ${
-                  persona === 'sohrab'
-                    ? 'bg-indigo-600 text-white font-bold shadow'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-                title="مسیر تخصصی سهراب (توسعه‌دهنده/اتوماسیون)"
-              >
-                سهراب
-              </button>
-            </div>
+            {/* Login / Register Button */}
+            <button
+              onClick={() => {
+                alert('حساب کاربری: ورود / ثبت‌نام در پلتفرم Danix.ai');
+              }}
+              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl bg-indigo-600/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600/25 hover:text-white transition-all shadow-sm"
+            >
+              <User className="w-4 h-4 text-indigo-400" />
+              <span>ورود / ثبت‌نام</span>
+            </button>
 
             {/* Cart Trigger */}
             <button
