@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, ShoppingBag, BookOpen, Bot, Calendar, DollarSign, Menu, X, ArrowLeft, UserCheck } from 'lucide-react';
+import { Sparkles, ShoppingBag, Menu, X, User, BookOpen, Cpu, Calendar, CreditCard, Layers } from 'lucide-react';
 import { BRAND_NAME } from '../data/mockData';
 
 interface NavbarProps {
@@ -12,38 +12,43 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCount, openCart, persona, setPersona }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
     { id: 'home', label: 'صفحه اصلی', icon: Sparkles },
-    { id: 'studio', label: 'استودیوی راهکارها', icon: Bot },
-    { id: 'academy', label: 'آکادمی Danix', icon: BookOpen },
+    { id: 'academy', label: 'آکادمی هوش مصنوعی', icon: BookOpen },
+    { id: 'studio', label: 'استودیوی ابزارها', icon: Cpu },
     { id: 'consulting', label: 'مشاوره تخصصی', icon: Calendar },
-    { id: 'pricing', label: 'تعرفه و اشتراک', icon: DollarSign },
+    { id: 'pricing', label: 'تعرفه‌ها و اشتراک', icon: CreditCard },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-neutral-900/95 backdrop-blur-md border-b border-neutral-800 text-white" dir="rtl">
+    <header className="sticky top-0 z-40 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800/80 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between lg:grid lg:grid-cols-12 h-20 gap-4">
+        <div className="grid grid-cols-12 items-center h-20 gap-4">
           
-          <div className="lg:col-span-3 flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab?.('home')}>
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center font-black text-lg shadow-lg shadow-indigo-500/20 text-white shrink-0">
-              Dx
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-neutral-200 to-indigo-300 bg-clip-text text-transparent truncate">
-                  Danix.ai
+          {/* Logo / Brand (Col 3 on desktop, 8 on mobile) */}
+          <div className="col-span-8 md:col-span-3 flex items-center gap-3">
+            <button
+              onClick={() => setActiveTab?.('home')}
+              className="flex items-center gap-3 text-start group focus:outline-none"
+            >
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-teal-400 p-0.5 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center text-white">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col overflow-hidden">
+                <span className="font-extrabold text-sm sm:text-base text-white tracking-tight truncate">
+                  {BRAND_NAME}
                 </span>
-                <span className="text-[9px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded-full border border-indigo-500/30 font-medium hidden xl:inline-block">
-                  هوش مصنوعی
+                <span className="text-[11px] text-teal-400 font-medium truncate">
+                  آموزش و ابزارهای هوش مصنوعی
                 </span>
               </div>
-            </div>
+            </button>
           </div>
 
-          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-neutral-800/80 p-1 rounded-2xl border border-neutral-700/60 shadow-inner overflow-x-auto">
+          {/* Desktop Navigation Links (Col 6 on desktop) */}
+          <nav aria-label="منوی اصلی" className="hidden md:flex col-span-6 items-center justify-center gap-1 lg:gap-2">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -51,94 +56,78 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
                 <button
                   key={item.id}
                   onClick={() => setActiveTab?.(item.id)}
-                  className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs lg:text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-gradient-to-r from-indigo-600 to-teal-600 text-white shadow-md shadow-indigo-600/30'
-                      : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
+                      ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 shadow-sm'
+                      : 'text-neutral-300 hover:text-white hover:bg-neutral-900/80 border border-transparent'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0 ${isActive ? 'text-white' : 'text-indigo-400'}`} />
-                  <span className="tracking-wide">{item.label}</span>
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-indigo-400' : 'text-neutral-400'}`} />
+                  <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="col-span-1 lg:col-span-3 flex items-center justify-end gap-3">
-            
-            <div className="hidden xl:flex items-center gap-2 bg-neutral-800/80 px-3 py-1.5 rounded-xl border border-neutral-700 text-xs shrink-0">
-              <UserCheck className="w-3.5 h-3.5 text-teal-400" />
-              <span className="text-neutral-400">پرسونا:</span>
-              <button
-                onClick={() => setPersona?.(persona === 'sohrab' ? null : 'sohrab')}
-                className={`px-2 py-1 rounded-lg transition-all ${
-                  persona === 'sohrab' ? 'bg-indigo-600 text-white font-bold' : 'text-neutral-300 hover:text-white'
-                }`}
-                title="سهراب (۳۸ ساله، مدیر مارکتینگ - کاهش هزینه تولید محتوا)"
-              >
-                سهراب
-              </button>
-              <span className="text-neutral-600">|</span>
+          {/* Right Actions / Cart & Persona (Col 3 on desktop, 4 on mobile) */}
+          <div className="col-span-4 md:col-span-3 flex items-center justify-end gap-2 sm:gap-3">
+            {/* Persona Switcher Quick Button */}
+            <div className="hidden lg:flex items-center bg-neutral-900 border border-neutral-800 rounded-xl p-1">
               <button
                 onClick={() => setPersona?.(persona === 'elnaz' ? null : 'elnaz')}
-                className={`px-2 py-1 rounded-lg transition-all ${
-                  persona === 'elnaz' ? 'bg-teal-600 text-white font-bold' : 'text-neutral-300 hover:text-white'
+                className={`px-2.5 py-1 text-xs rounded-lg transition-all ${
+                  persona === 'elnaz'
+                    ? 'bg-pink-500 text-white font-bold shadow'
+                    : 'text-neutral-400 hover:text-white'
                 }`}
-                title="الناز (۲۶ ساله، محتوانویس - یادگیری پرامپت‌نویسی)"
+                title="مسیر تخصصی الناز (محتوانویس)"
               >
                 الناز
               </button>
+              <button
+                onClick={() => setPersona?.(persona === 'sohrab' ? null : 'sohrab')}
+                className={`px-2.5 py-1 text-xs rounded-lg transition-all ${
+                  persona === 'sohrab'
+                    ? 'bg-indigo-600 text-white font-bold shadow'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+                title="مسیر تخصصی سهراب (توسعه‌دهنده/اتوماسیون)"
+              >
+                سهراب
+              </button>
             </div>
 
+            {/* Cart Trigger */}
             <button
               onClick={openCart}
-              className="relative p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white transition-all border border-neutral-700 flex items-center justify-center shrink-0"
+              className="relative p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-800 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500"
               aria-label="سبد خرید"
             >
-              <ShoppingBag className="w-5 h-5 text-indigo-400" />
+              <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-pink-500 to-indigo-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-bounce">
+                <span className="absolute -top-1.5 -start-1.5 bg-indigo-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-pulse">
                   {cartCount}
                 </span>
               )}
             </button>
 
+            {/* Mobile Menu Toggle */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-all border border-neutral-700 shrink-0"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="md:hidden p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white focus:outline-none"
               aria-label="منوی موبایل"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-neutral-900 border-b border-neutral-800 px-4 pt-3 pb-6 space-y-3 animate-fadeIn">
-          <div className="flex items-center justify-between bg-neutral-800 p-3 rounded-xl border border-neutral-700 text-xs mb-3">
-            <span className="text-neutral-300 font-medium flex items-center gap-1.5">
-              <UserCheck className="w-4 h-4 text-teal-400" />
-              حالت تست پرسونای نمایشی:
-            </span>
-            <div className="flex gap-1">
-              <button
-                onClick={() => { setPersona?.(persona === 'sohrab' ? null : 'sohrab'); setMobileMenuOpen(false); }}
-                className={`px-2.5 py-1 rounded-lg ${persona === 'sohrab' ? 'bg-indigo-600 text-white font-bold' : 'bg-neutral-700 text-neutral-200'}`}
-              >
-                سهراب
-              </button>
-              <button
-                onClick={() => { setPersona?.(persona === 'elnaz' ? null : 'elnaz'); setMobileMenuOpen(false); }}
-                className={`px-2.5 py-1 rounded-lg ${persona === 'elnaz' ? 'bg-teal-600 text-white font-bold' : 'bg-neutral-700 text-neutral-200'}`}
-              >
-                الناز
-              </button>
-            </div>
-          </div>
-
-          <nav className="space-y-1.5">
+      {/* Mobile Drawer */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden absolute top-full left-0 right-0 bg-neutral-950/95 backdrop-blur-xl border-b border-neutral-800 shadow-2xl p-5 space-y-3 animate-slideDown z-50">
+          <div className="flex flex-col gap-2">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -147,23 +136,44 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
                   key={item.id}
                   onClick={() => {
                     setActiveTab?.(item.id);
-                    setMobileMenuOpen(false);
+                    setIsMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-gradient-to-r from-indigo-600 to-teal-600 text-white shadow'
-                      : 'text-neutral-300 hover:bg-neutral-800 hover:text-white'
+                      ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
+                      : 'text-neutral-300 hover:bg-neutral-900'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-5 h-5 text-indigo-400" />
-                    <span>{item.label}</span>
-                  </div>
-                  <ArrowLeft className="w-4 h-4 text-neutral-400" />
+                  <Icon className={`w-5 h-5 ${isActive ? 'text-indigo-400' : 'text-neutral-400'}`} />
+                  <span>{item.label}</span>
                 </button>
               );
             })}
-          </nav>
+          </div>
+
+          <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between">
+            <span className="text-xs text-neutral-400">انتخاب مسیر هوشمند:</span>
+            <div className="flex gap-2">
+              <button
+                onClick={() => {
+                  setPersona?.(persona === 'elnaz' ? null : 'elnaz');
+                  setIsMobileMenuOpen(false);
+                }}
+                className={`px-3 py-1.5 text-xs rounded-lg ${persona === 'elnaz' ? 'bg-pink-500 text-white font-bold' : 'bg-neutral-900 text-neutral-300'}`}
+              >
+                الناز
+              </button>
+              <button
+                onClick={() => {
+                  setPersona?.(persona === 'sohrab' ? null : 'sohrab');
+                  setIsMobileMenuOpen(false);
+                }}
+                className={`px-3 py-1.5 text-xs rounded-lg ${persona === 'sohrab' ? 'bg-indigo-600 text-white font-bold' : 'bg-neutral-900 text-neutral-300'}`}
+              >
+                سهراب
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </header>
