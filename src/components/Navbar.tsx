@@ -27,23 +27,23 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between lg:grid lg:grid-cols-12 h-20 gap-4">
           
-          <div className="lg:col-span-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab?.('home')}>
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/20 text-white shrink-0">
+          <div className="lg:col-span-3 flex items-center gap-2 cursor-pointer" onClick={() => setActiveTab?.('home')}>
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center font-black text-lg shadow-lg shadow-indigo-500/20 text-white shrink-0">
               Dx
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-black text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-neutral-200 to-indigo-300 bg-clip-text text-transparent truncate">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-neutral-200 to-indigo-300 bg-clip-text text-transparent truncate">
                   Danix.ai
                 </span>
-                <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full border border-indigo-500/30 font-medium hidden sm:inline-block">
-                  هوش مصنوعی جامع
+                <span className="text-[9px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded-full border border-indigo-500/30 font-medium hidden xl:inline-block">
+                  هوش مصنوعی
                 </span>
               </div>
             </div>
           </div>
 
-          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1.5 bg-neutral-800/80 p-1.5 rounded-2xl border border-neutral-700/60 shadow-inner">
+          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-neutral-800/80 p-1 rounded-2xl border border-neutral-700/60 shadow-inner overflow-x-auto">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -51,13 +51,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
                 <button
                   key={item.id}
                   onClick={() => setActiveTab?.(item.id)}
-                  className={`flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'bg-gradient-to-r from-indigo-600 to-teal-600 text-white shadow-md shadow-indigo-600/30'
                       : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-indigo-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0 ${isActive ? 'text-white' : 'text-indigo-400'}`} />
                   <span className="tracking-wide">{item.label}</span>
                 </button>
               );
