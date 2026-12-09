@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
           </div>
 
           {/* Desktop Navigation Links (Col 6 on desktop) */}
-          <nav aria-label="منوی اصلی" className="hidden md:flex col-span-6 items-center justify-center gap-1 lg:gap-2">
+          <nav aria-label="منوی اصلی" className="hidden md:flex col-span-6 items-center justify-center gap-1 xl:gap-1.5 overflow-x-auto whitespace-nowrap py-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -56,13 +56,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
                 <button
                   key={item.id}
                   onClick={() => setActiveTab?.(item.id)}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs lg:text-sm font-medium transition-all ${
+                  className={`flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-xl text-xs font-medium transition-all shrink-0 ${
                     isActive
                       ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 shadow-sm'
                       : 'text-neutral-300 hover:text-white hover:bg-neutral-900/80 border border-transparent'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-indigo-400' : 'text-neutral-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-indigo-400' : 'text-neutral-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
