@@ -1,7 +1,7 @@
-import OrganizationServices from "./OrganizationServices";
 import React, { useState } from 'react';
 import { Sparkles, ShoppingBag, BookOpen, Bot, Calendar, DollarSign, Menu, X, ArrowLeft, UserCheck } from 'lucide-react';
 import { BRAND_NAME } from '../data/mockData';
+import OrganizationServices from './OrganizationServices';
 
 interface NavbarProps {
   activeTab: string;
@@ -26,27 +26,28 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
   return (
     <header className="sticky top-0 z-40 bg-neutral-900/95 backdrop-blur-md border-b border-neutral-800 text-white" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        {/* Improved Responsive Header Grid: 3 columns on lg for Logo, Nav, and Actions */}
+        <div className="grid grid-cols-2 lg:grid-cols-12 items-center h-20 gap-4">
           
-          {/* Logo & Brand */}
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab?.('home')}>
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/20 text-white">
+          {/* Logo & Brand - spans 3 cols on desktop */}
+          <div className="col-span-1 lg:col-span-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab?.('home')}>
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/20 text-white shrink-0">
               Dx
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-black text-xl tracking-tight bg-gradient-to-r from-white via-neutral-200 to-indigo-300 bg-clip-text text-transparent">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-black text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-neutral-200 to-indigo-300 bg-clip-text text-transparent truncate">
                   Danix.ai
                 </span>
-                <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full border border-indigo-500/30 font-medium">
+                <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full border border-indigo-500/30 font-medium hidden sm:inline-block">
                   هوش مصنوعی جامع
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-neutral-800/60 p-1.5 rounded-2xl border border-neutral-700/50">
+          {/* Desktop Navigation - spans 6 cols on desktop, centered nicely */}
+          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-neutral-800/60 p-1.5 rounded-2xl border border-neutral-700/50">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -54,24 +55,29 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
                 <button
                   key={item.id}
                   onClick={() => setActiveTab?.(item.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center gap-2 px-3 xl:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'bg-gradient-to-r from-indigo-600 to-teal-600 text-white shadow-md shadow-indigo-600/30'
                       : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-indigo-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-indigo-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Actions: Persona switch & Cart */}
-          <div className="flex items-center gap-3">
+          {/* Right Actions: Persona switch & Cart - spans 3 cols on desktop */}
+          <div className="col-span-1 lg:col-span-3 flex items-center justify-end gap-3">
+            
+            {/* Organization Services button */}
+            <div className="hidden 2xl:block">
+              <OrganizationServices business="آموزش هوش مصنوعی و خدمات سازمانی" />
+            </div>
             
             {/* Persona Quick Switcher for Demo */}
-            <div className="hidden md:flex items-center gap-2 bg-neutral-800/80 px-3 py-1.5 rounded-xl border border-neutral-700 text-xs">
+            <div className="hidden xl:flex items-center gap-2 bg-neutral-800/80 px-3 py-1.5 rounded-xl border border-neutral-700 text-xs shrink-0">
               <UserCheck className="w-3.5 h-3.5 text-teal-400" />
               <span className="text-neutral-400">پرسونا:</span>
               <button
@@ -95,10 +101,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
               </button>
             </div>
 
+            {/* Organization Services */}
+            <div className="hidden lg:block shrink-0">
+              <OrganizationServices business="آموزش هوش مصنوعی و خدمات سازمانی" />
+            </div>
+
             {/* Cart Button */}
             <button
               onClick={openCart}
-              className="relative p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white transition-all border border-neutral-700 flex items-center justify-center"
+              className="relative p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white transition-all border border-neutral-700 flex items-center justify-center shrink-0"
               aria-label="سبد خرید"
             >
               <ShoppingBag className="w-5 h-5 text-indigo-400" />
@@ -112,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-all border border-neutral-700"
+              className="lg:hidden p-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-all border border-neutral-700 shrink-0"
               aria-label="منوی موبایل"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -148,6 +159,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
           </div>
 
           <nav className="space-y-1.5">
+            <div className="py-2">
+              <OrganizationServices business="آموزش هوش مصنوعی و خدمات سازمانی" />
+            </div>
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -175,7 +189,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
           </nav>
         </div>
       )}
-    <OrganizationServices business={"Untitled"} />
-</header>
+    </header>
   );
 };
