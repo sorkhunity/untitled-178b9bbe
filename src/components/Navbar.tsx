@@ -42,7 +42,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
                   هوش مصنوعی جامع
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-400 font-normal">{BRAND_NAME}</p>
             </div>
           </div>
 
