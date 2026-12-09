@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
             </div>
           </div>
 
-          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-neutral-800/60 p-1.5 rounded-2xl border border-neutral-700/50">
+          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1.5 bg-neutral-800/80 p-1.5 rounded-2xl border border-neutral-700/60 shadow-inner">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
