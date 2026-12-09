@@ -58,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, cartCou
                   }`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-indigo-400'}`} />
-                  <span>{item.label}</span>
+                  <span className="tracking-wide">{item.label}</span>
                 </button>
               );
             })}
